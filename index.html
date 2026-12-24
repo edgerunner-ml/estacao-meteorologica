@@ -205,6 +205,7 @@ function descHoras(tend){
 
 function render(feeds){
  if(!feeds||feeds.length===0){
+  $('erro').textContent='⚠️ O canal respondeu, mas ainda não tem leituras. Confira se o ESP8266 está ligado e enviando (Monitor Serial).';
   $('erro').hidden=false;
   $('dot').classList.add('off');
   $('liveTxt').textContent='SEM DADOS NO CANAL';
@@ -279,6 +280,9 @@ async function carregar(){
   const data=await r.json();
   render(data.feeds);
  }catch(e){
+  console.error('Falha ao ler o ThingSpeak:',e);
+  $('erro').textContent='⚠️ Falha ao ler o ThingSpeak: '+e.message+' — nova tentativa automática em 60 s. '
+   +'Se persistir: teste outra rede/navegador, desative bloqueadores de anúncios e confira o console (F12).';
   $('erro').hidden=false;
   $('dot').classList.add('off');
   $('liveTxt').textContent='SEM CONEXÃO · TENTANDO RECONECTAR';
